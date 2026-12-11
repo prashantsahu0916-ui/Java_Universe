@@ -1,0 +1,70 @@
+// Polymorphism - Output samajhna
+// ==============================
+// Output:
+// In Show of Parent
+// In Display of Parent
+// In Show of Parent
+// In Display of Child
+//
+//
+// Step 1: Parent p;
+// ------------------
+// p sirf ek reference hai, iska type Parent hai.
+// Abhi ismein koi object nahi hai, sirf naam banaya hai.
+//
+//
+// Step 2: p = new Parent();
+// -------------------------
+// Ab p mein Parent ka object hai.
+// Reference bhi Parent, object bhi Parent.
+// Dono kaam Parent wale hi karenge.
+//
+//
+// Step 3: p.show();
+// ----------------
+// show() static method hai.
+// Static method object se nahi, reference ke type se decide hota hai.
+// Reference Parent ka hai, isliye Parent ka show() chalega.
+// Output: In Show of Parent
+//
+//
+// Step 4: p.display();
+// -------------------
+// display() instance method hai.
+// Instance method object se decide hota hai.
+// Object Parent ka hai, isliye Parent ka display() chalega.
+// Output: In Display of Parent
+//
+//
+// Step 5: p = new Child();
+// ------------------------
+// Ab wahi p reference mein Child ka object daal diya.
+// Reference abhi bhi Parent ka hai, lekin object Child ka hai.
+// Yehi polymorphism hai - ek reference, alag-alag object.
+//
+//
+// Step 6: p.show();
+// ----------------
+// show() phir se static hai, isliye object ko dekha hi nahi jayega.
+// Sirf reference dekha jayega, jo Parent ka hai.
+// Isliye Child ka show() hone ke baad bhi Parent ka show() chalega.
+// Ye override nahi hai, ye method hiding hai.
+// Output: In Show of Parent
+//
+//
+// Step 7: p.display();
+// -------------------
+// display() instance method hai, isliye is baar object dekha jayega.
+// Object Child ka hai, isliye Child ka display() chalega.
+// Parent ka display() override ho gaya, wo nahi chalega.
+// Yehi asli overriding hai, runtime polymorphism.
+// Output: In Display of Child
+//
+//
+// Golden Rules - Yaad rakhne ke liye
+// ----------------------------------
+// 1. Static method = reference se decide hota hai, override nahi hota.
+// 2. Instance method = object se decide hota hai, override hota hai.
+// 3. Reference Parent ka ho, object Child ka ho - tabhi polymorphism dikhta hai.
+// 4. show() dono baar Parent ka aaya, display() dusri baar Child ka aaya -
+//    isi ek farak se poora polymorphism samajh aata hai.
