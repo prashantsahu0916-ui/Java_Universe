@@ -1,11 +1,14 @@
 package Opps_02.o14;
 
+// Mentor Analysis: final keyword demo: PI final (par static nahi - memory waste), constant blank final jo constructor me ek baar set hota hai.
+
 public class Circle {
     private double radius; // normal variable - har object ki alag value, badli ja sakti hai
 
     // PI har circle ke liye same hai (3.14), phir bhi final hai, static nahi.
     // Isliye har object ki apni alag copy banegi - memory waste hai.
     // Sahi tareeka: static final double PI = 3.14; - ek hi copy, sab share karenge.
+    // final: value lock; static hota to ek hi shared copy banti
     private final double PI = 3.14;
 
     // Blank final variable - declaration par value nahi di, isliye
@@ -17,6 +20,7 @@ public class Circle {
     public Circle(double radius, double constant) {
         // constant ko pehli aur aakhri baar yahin value milti hai.
         // Iske baad dobara assign karna mana hai - final rule.
+        // blank final ki pehli aur aakhri assignment yahi hai
         this.constant = constant;
         this.radius = radius;
         System.out.println(constant);
@@ -27,6 +31,7 @@ public class Circle {
 
 class UseCircle {
     public static void main(String[] args) {
+        // radius=56, constant=1.0 ke saath object bana
         Circle circle = new Circle(56, 1.0);
         // PI aur constant ki value ab kabhi change nahi hogi - final hai.
         // circle.PI = 3.15; // Error - final ko dobara assign nahi kar sakte
@@ -120,3 +125,23 @@ class UseCircle {
 //               isliye declaration par ya static block mein do,
 //               constructor mein nahi.
 
+/*
+IMPORTANT CONCEPTS
+- Upar diye gaye detailed Hinglish notes (final / blank final / static final / timing mismatch) bilkul waise hi rakhe gaye hain.
+- PI har object ki alag copy hai kyunki static nahi hai; sahi design private static final double PI = 3.14 hota. Logic change nahi kiya, sirf note hai.
+- Blank final ko har constructor me assign karna compulsory hai, warna compile error; ek se zyada baar assign bhi error hai.
+- Edge case: radius negative bhi accept ho jayega - koi validation nahi hai; area/circumference method bhi nahi hai, sirf print hota hai.
+- final reference ka matlab reference lock hai, object ke andar ki state phir bhi badal sakti hai (yahan primitive hai isliye poori value lock hai).
+
+INTERVIEW QUESTIONS AND ANSWERS
+Q1. What is a blank final variable?
+A1. A final variable declared without a value; it must be assigned exactly once, typically in the constructor.
+Q2. Why should PI be static final?
+A2. Its value is the same for all objects, so one shared class-level copy saves memory and expresses a true constant.
+Q3. Can static final be initialized in a constructor?
+A3. No; it must be initialized at declaration or in a static block because it belongs to the class, loaded before any object.
+Q4. Can a final variable be reassigned?
+A4. No, reassignment is a compile-time error.
+Q5. What naming convention is used for constants?
+A5. UPPER_SNAKE_CASE, for example PI or MAX_VALUE.
+*/
